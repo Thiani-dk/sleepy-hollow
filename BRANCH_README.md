@@ -1,4 +1,4 @@
-# chaji — how to run (once it's actually implemented)
+# nare — how to run (once it's actually implemented)
 
 Read `vision.md` first.
 
@@ -29,7 +29,7 @@ until it's spot-checked — see the "Google Maps labeling" note in
 
 ## Where things live
 
-- `src/channels/` — chat adapters (Baileys to start, same pattern as mpishi)
+- `src/channels/` — chat adapters (Baileys to start, same pattern as m-pishi)
 - `src/conversation/flows/driver-locate.flow.ts` — the one flow that
   matters at launch: resolve area -> nearest stations. Also handles
   inline driver-reported stations.

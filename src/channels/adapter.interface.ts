@@ -1,8 +1,8 @@
 /**
- * Same pattern as mpishi's channel adapter — see that branch if curious
+ * Same pattern as m-pishi's channel adapter — see that branch if curious
  * why. Kept independent here on purpose: each Sleepy Hollow branch is a
  * standalone project, not a shared package, so this file can drift to fit
- * chaji's needs without touching mpishi.
+ * nare's needs without touching m-pishi.
  */
 
 export interface InboundMessage {

@@ -14,8 +14,8 @@ a garage.
 
 | Branch   | Project | One-liner |
 |----------|---------|-----------|
-| `mpishi` | mpishi  | WhatsApp-native chef-for-hire booking & dispatch |
-| `chaji`  | chaji   | WhatsApp-native EV/boda-boda charging & swap station finder |
+| `m-pishi` | m-pishi  | WhatsApp-native chef-for-hire booking & dispatch |
+| `nare`  | nare   | WhatsApp-native EV/boda-boda charging & swap station finder |
 
 Each branch has its own `vision.md` (the why), `README.md` (the how-to-run),
 and a standalone `package.json` — no shared monorepo tooling, on purpose,

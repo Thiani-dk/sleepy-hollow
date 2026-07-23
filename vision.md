@@ -1,9 +1,4 @@
-# chaji — vision
-
-*("chaji" = Swahili slang for "charge" — working name, easy to change.
-Lives on the `nare` git branch in Sleepy Hollow — "nare" (Swahili for
-"flame/spark") was picked as the branch label; rename either one freely,
-they're independent.)*
+# nare — vision
 
 ## What this is
 
@@ -23,13 +18,13 @@ Two layers of coverage:
 
 ## The conversational flow
 
-A driver messages chaji. Two natural entry points, both should resolve to
+A driver messages nare. Two natural entry points, both should resolve to
 the same underlying "find nearest stations" query:
 
 - **"I'm around Kasarani"** — driver names an area they already know,
-  chaji returns the nearest stations to that area with directions.
+  nare returns the nearest stations to that area with directions.
 - **"I'm heading out to Machakos, don't know it"** — driver names
-  unfamiliar territory, chaji does the same lookup for the *destination*
+  unfamiliar territory, nare does the same lookup for the *destination*
   instead of current location, so they know before they arrive whether
   there's anywhere to swap/charge nearby.
 

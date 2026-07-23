@@ -1,7 +1,7 @@
 /**
- * Same small state-machine pattern as mpishi — no LLM agent deciding
- * control flow, just scripted steps. chaji's flows are shorter than
- * mpishi's since there's really only one thing drivers are trying to do.
+ * Same small state-machine pattern as m-pishi — no LLM agent deciding
+ * control flow, just scripted steps. nare's flows are shorter than
+ * m-pishi's since there's really only one thing drivers are trying to do.
  */
 import type { ChannelAdapter, InboundMessage } from "../channels/adapter.interface";
 import type { ConversationState } from "./state";

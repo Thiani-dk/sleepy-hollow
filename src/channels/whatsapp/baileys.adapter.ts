@@ -1,6 +1,6 @@
 /**
- * Same launch rationale as mpishi: Baileys gets a real WhatsApp bot
- * running with zero Meta approval process. See mpishi's version of this
+ * Same launch rationale as m-pishi: Baileys gets a real WhatsApp bot
+ * running with zero Meta approval process. See m-pishi's version of this
  * file for the fuller implementation notes — same TODOs apply here.
  */
 import type { ChannelAdapter, InboundMessage, OutboundMessage } from "../adapter.interface";

@@ -6,7 +6,7 @@ export interface ConversationState {
   updatedAt: Date;
 }
 
-/** TODO: Redis-backed, same pattern as mpishi — key `chaji:convo:{userId}` */
+/** TODO: Redis-backed, same pattern as m-pishi — key `nare:convo:{userId}` */
 export interface ConversationStateStore {
   get(userId: string): Promise<ConversationState | null>;
   set(state: ConversationState): Promise<void>;

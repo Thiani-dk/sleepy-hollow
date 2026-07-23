@@ -28,6 +28,6 @@ export interface Station {
 export interface Driver {
   id: string;
   phone: string;
-  /** Areas this driver has told chaji they frequent, most recent first */
+  /** Areas this driver has told nare they frequent, most recent first */
   frequentAreas: string[];
 }
