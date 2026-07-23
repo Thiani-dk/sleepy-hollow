@@ -1,6 +1,9 @@
 # chaji — vision
 
-*("chaji" = Swahili slang for "charge" — working name, easy to change.)*
+*("chaji" = Swahili slang for "charge" — working name, easy to change.
+Lives on the `nare` git branch in Sleepy Hollow — "nare" (Swahili for
+"flame/spark") was picked as the branch label; rename either one freely,
+they're independent.)*
 
 ## What this is
 
