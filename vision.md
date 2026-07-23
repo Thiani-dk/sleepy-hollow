@@ -1,5 +1,7 @@
 # mpishi — vision
 
+*(project name: mpishi — lives on the `m-pishi` git branch in Sleepy Hollow.)*
+
 ## What this is
 
 A WhatsApp-native way to hire a chef for a few hours. Not a general

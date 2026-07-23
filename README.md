@@ -12,10 +12,15 @@ Each branch is a self-contained, independently deployable headless project.
 Think of the branches less like feature work and more like siblings sharing
 a garage.
 
-| Branch   | Project | One-liner |
-|----------|---------|-----------|
-| `mpishi` | mpishi  | WhatsApp-native chef-for-hire booking & dispatch |
-| `chaji`  | chaji   | WhatsApp-native EV/boda-boda charging & swap station finder |
+| Branch    | Project | One-liner |
+|-----------|---------|-----------|
+| `m-pishi` | mpishi  | WhatsApp-native chef-for-hire booking & dispatch |
+| `nare`    | chaji   | WhatsApp-native EV/boda-boda charging & swap station finder |
+
+Branch name and project name are allowed to diverge (git naming
+constraints/preferences vs. the actual product name) — the `package.json`,
+folder contents, and `vision.md` on each branch use the project name;
+only the git branch label itself differs.
 
 Each branch has its own `vision.md` (the why), `README.md` (the how-to-run),
 and a standalone `package.json` — no shared monorepo tooling, on purpose,
