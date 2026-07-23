@@ -2,7 +2,7 @@
  * Unofficial WhatsApp adapter using Baileys (https://github.com/WhiskeySockets/Baileys).
  * Connects via QR-code pairing to a real WhatsApp number — no Meta Business
  * verification required. This is the launch channel: fast to stand up,
- * good enough to test mpishi with real customers and real chefs before
+ * good enough to test m-pishi with real customers and real chefs before
  * deciding whether the official Cloud API is worth the onboarding cost.
  *
  * TODO: `pnpm add @whiskeysockets/baileys pino`

@@ -1,6 +1,4 @@
-# mpishi — vision
-
-*(project name: mpishi — lives on the `m-pishi` git branch in Sleepy Hollow.)*
+# m-pishi — vision
 
 ## What this is
 
@@ -18,13 +16,13 @@ fun, useful option for people you actually know.
 
 ## The two-sided flow
 
-**Side A — the customer.** They message mpishi on WhatsApp. The
+**Side A — the customer.** They message m-pishi on WhatsApp. The
 conversation gathers what's needed to book a chef: date, time, location,
 guest count / meal scale, cuisine or dish preferences, budget ceiling. No
 form, no app — just back-and-forth chat that ends with a structured booking
 request.
 
-**Side B — the chef.** Once a booking request is complete, mpishi (via the
+**Side B — the chef.** Once a booking request is complete, m-pishi (via the
 team, at least at first) opens a *second* conversational flow to the pool of
 qualified chefs near that job. This is a broadcast-then-race: whichever
 vetted chef accepts first gets the job, and everyone else who was pinged
@@ -33,7 +31,7 @@ no double-booking, no awkwardness.
 
 **Pricing** is not algorithmic at launch — rates come from consultation
 with people who actually do this work (a chef in your circle, for a start),
-not a formula invented in a vacuum. mpishi's cut is a flat **KES 200 per
+not a formula invented in a vacuum. m-pishi's cut is a flat **KES 200 per
 successful job**, taken off the top once a chef accepts and the job is
 confirmed. Simple, transparent, easy to explain to both sides.
 

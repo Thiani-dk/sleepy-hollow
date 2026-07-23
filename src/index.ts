@@ -16,10 +16,10 @@ async function main() {
   engine.registerFlow(chefDispatchFlow);
 
   await engine.start();
-  console.log(`mpishi running on channel: ${adapter.channel} (${config.channel})`);
+  console.log(`m-pishi running on channel: ${adapter.channel} (${config.channel})`);
 }
 
 main().catch((err) => {
-  console.error("mpishi failed to start:", err);
+  console.error("m-pishi failed to start:", err);
   process.exit(1);
 });

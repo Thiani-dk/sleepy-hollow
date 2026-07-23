@@ -4,7 +4,7 @@ services:
   postgres:
     image: postgres:16-alpine
     environment:
-      POSTGRES_DB: mpishi
+      POSTGRES_DB: m_pishi
       POSTGRES_USER: user
       POSTGRES_PASSWORD: password
     ports: ["5432:5432"]

@@ -1,4 +1,4 @@
-# mpishi — how to run (once it's actually implemented)
+# m-pishi — how to run (once it's actually implemented)
 
 Read `vision.md` first — this file is just the how-to-run.
 
@@ -13,7 +13,7 @@ pnpm dev                      # tsx watch src/index.ts
 ```
 
 First run on Baileys mode will print a QR code in the terminal — scan it
-with the WhatsApp number you want mpishi to run as (a dedicated number,
+with the WhatsApp number you want m-pishi to run as (a dedicated number,
 not your personal one).
 
 ## Where things live

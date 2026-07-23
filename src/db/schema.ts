@@ -52,7 +52,7 @@ export const bookings = pgTable("bookings", {
 
   confirmedChefId: uuid("confirmed_chef_id").references(() => chefs.id),
   agreedPriceKes: integer("agreed_price_kes"),
-  mpishiFeeKes: integer("mpishi_fee_kes").default(200).notNull(),
+  platformFeeKes: integer("platform_fee_kes").default(200).notNull(),
 
   createdAt: timestamp("created_at").defaultNow().notNull(),
   updatedAt: timestamp("updated_at").defaultNow().notNull(),

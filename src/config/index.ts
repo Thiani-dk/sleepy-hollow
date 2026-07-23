@@ -3,5 +3,5 @@ export const config = {
   channel: (process.env.WHATSAPP_MODE ?? "baileys") as "baileys" | "cloud-api",
   databaseUrl: process.env.DATABASE_URL ?? "",
   redisUrl: process.env.REDIS_URL ?? "",
-  mpishiFeeKes: 200,
+  platformFeeKes: 200,
 };

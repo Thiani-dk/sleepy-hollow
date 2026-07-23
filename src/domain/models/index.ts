@@ -30,7 +30,7 @@ export interface Booking {
 
   confirmedChefId?: string;
   agreedPriceKes?: number;
-  mpishiFeeKes: 200; // flat, per vision.md
+  platformFeeKes: 200; // flat, per vision.md
 
   createdAt: Date;
   updatedAt: Date;

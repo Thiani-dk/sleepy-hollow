@@ -6,7 +6,7 @@
  */
 import type { Booking, Chef } from "../models";
 
-export const MPISHI_FEE_KES = 200;
+export const PLATFORM_FEE_KES = 200;
 
 export interface PricingService {
   /**

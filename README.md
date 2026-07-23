@@ -14,7 +14,7 @@ a garage.
 
 | Branch    | Project | One-liner |
 |-----------|---------|-----------|
-| `m-pishi` | mpishi  | WhatsApp-native chef-for-hire booking & dispatch |
+| `m-pishi` | m-pishi  | WhatsApp-native chef-for-hire booking & dispatch |
 | `nare`    | chaji   | WhatsApp-native EV/boda-boda charging & swap station finder |
 
 Branch name and project name are allowed to diverge (git naming
