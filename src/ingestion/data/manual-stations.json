@@ -1,0 +1,14 @@
+[
+  {
+    "_comment": "Example shape only — delete this entry once real ones are added.",
+    "name": "Arc Ride Swap Point — Example",
+    "type": "battery_swap",
+    "source": "arc_ride",
+    "verified": true,
+    "lat": -1.2921,
+    "lng": 36.8219,
+    "area": "CBD",
+    "operator": "Arc Ride",
+    "photoUrl": null
+  }
+]
