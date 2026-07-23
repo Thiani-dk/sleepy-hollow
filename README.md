@@ -16,6 +16,10 @@ a garage.
 |-----------|-----------|
 | `m-pishi` | WhatsApp-native chef-for-hire booking & dispatch |
 | `nare`    | WhatsApp-native EV/boda-boda charging & swap station finder |
+| `plug-and-play` | Team onboarding — clone/setup commands + how to connect your AI coding tool of choice |
+
+New to this repo? Start on `plug-and-play` — `git checkout plug-and-play`
+— before touching any project branch.
 
 Each branch has its own `vision.md` (the why), `README.md` (the how-to-run),
 and a standalone `package.json` — no shared monorepo tooling, on purpose,
