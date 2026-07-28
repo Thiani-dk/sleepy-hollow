@@ -1,38 +1,43 @@
-# Sleepy Hollow
+# m-pishi — how to run (once it's actually implemented)
 
-A workshop repo for headless projects — no app, no UI, just a conversational
-front door (usually WhatsApp) wired into real backend logic. Named after the
-idea that these things run quietly in the background, doing work without a
-face.
+Read `vision.md` first for the why, then `EXECUTION.md` for the actual
+build order — this file is just the how-to-run once there's something to run.
 
-## Convention
+## Local dev
 
-Each branch is a self-contained, independently deployable headless project.
-`main` stays empty except for this file — it's not meant to be merged into.
-Think of the branches less like feature work and more like siblings sharing
-a garage.
+```bash
+cp .env.example .env
+docker compose up -d          # local postgres + redis
+pnpm install
+pnpm db:push                  # push schema (once db/schema.ts has real content)
+pnpm dev                      # tsx watch src/index.ts
+```
 
-| Branch    | Project | One-liner |
-|-----------|---------|-----------|
-| `m-pishi` | m-pishi  | WhatsApp-native chef-for-hire booking & dispatch |
-| `nare`    | chaji   | WhatsApp-native EV/boda-boda charging & swap station finder |
+First run on Baileys mode will print a QR code in the terminal — scan it
+with the WhatsApp number you want m-pishi to run as (a dedicated number,
+not your personal one).
 
-Branch name and project name are allowed to diverge (git naming
-constraints/preferences vs. the actual product name) — the `package.json`,
-folder contents, and `vision.md` on each branch use the project name;
-only the git branch label itself differs.
+## Where things live
 
-Each branch has its own `vision.md` (the why), `README.md` (the how-to-run),
-and a standalone `package.json` — no shared monorepo tooling, on purpose,
-so each project can live or die on its own.
+- `src/channels/` — chat platform adapters. Only file that should ever
+  import `@whiskeysockets/baileys` directly is `baileys.adapter.ts`.
+- `src/conversation/` — the flow engine + the two scripted flows
+  (customer-booking, chef-dispatch).
+- `src/domain/` — models + services (matching, pricing, notification).
+  This is where the actual business rules live, and it should never
+  import anything from `src/channels/`.
+- `src/db/schema.ts` — Drizzle schema, Postgres.
+- `src/jobs/` — background/delayed jobs (BullMQ), currently just the
+  dispatch timeout.
 
-## Shared philosophy across branches
+## Status
 
-- **Cost-conscious by default.** Free tiers and open-source first (Supabase,
-  Upstash, Baileys) — nothing here should require a credit card to prototype.
-- **Channel-agnostic core.** The conversational engine never talks to
-  WhatsApp/Telegram/etc directly — it talks to a `ChannelAdapter` interface.
-  Swapping or adding a chat platform should never touch business logic.
-- **Headless first.** No dashboards, no apps. If a human needs to see
-  something, it's a WhatsApp message or (later, if ever) a tiny internal
-  admin flow — not a product surface.
+**Currently in Phase 0 — manual, no bot running.** See `EXECUTION.md` for
+the full phased plan. Short version: real bookings are being run by hand
+over plain WhatsApp first, to learn real pricing/timing/radius numbers
+before any of the code below gets built out. Nothing in `src/` should be
+treated as "in progress" until Phase 1 officially starts (customer-facing
+`customer-booking.flow.ts` + the Baileys adapter, chef dispatch still
+manual). The folder structure and interfaces are scaffolded and ready for
+that point — see `throw new Error("not implemented")` markers — but nothing
+should be built out of order.
