@@ -1,6 +1,7 @@
 # m-pishi — how to run (once it's actually implemented)
 
-Read `vision.md` first — this file is just the how-to-run.
+Read `vision.md` first for the why, then `EXECUTION.md` for the actual
+build order — this file is just the how-to-run once there's something to run.
 
 ## Local dev
 
@@ -31,8 +32,12 @@ not your personal one).
 
 ## Status
 
-Scaffold only — folder structure and interfaces are laid out, almost
-nothing is implemented yet (see `throw new Error("not implemented")`
-markers). Next step is filling in `baileys.adapter.ts` and the
-`customer-booking.flow.ts` step sequence so there's an end-to-end path
-from "someone messages the bot" to "a booking row exists in the db".
+**Currently in Phase 0 — manual, no bot running.** See `EXECUTION.md` for
+the full phased plan. Short version: real bookings are being run by hand
+over plain WhatsApp first, to learn real pricing/timing/radius numbers
+before any of the code below gets built out. Nothing in `src/` should be
+treated as "in progress" until Phase 1 officially starts (customer-facing
+`customer-booking.flow.ts` + the Baileys adapter, chef dispatch still
+manual). The folder structure and interfaces are scaffolded and ready for
+that point — see `throw new Error("not implemented")` markers — but nothing
+should be built out of order.

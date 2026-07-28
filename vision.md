@@ -31,15 +31,71 @@ no double-booking, no awkwardness.
 
 **Pricing** is not algorithmic at launch — rates come from consultation
 with people who actually do this work (a chef in your circle, for a start),
-not a formula invented in a vacuum. m-pishi's cut is a flat **KES 200 per
-successful job**, taken off the top once a chef accepts and the job is
-confirmed. Simple, transparent, easy to explain to both sides.
+not a formula invented in a vacuum. The fee is **additive, not deducted**:
+a chef quotes what they want for the job (say, KES 2,000), the customer
+pays that quote *plus* m-pishi's fee on top (currently a flat **KES 200**),
+so the chef always receives exactly what they asked for. Nobody should
+ever watch their rate get skimmed — the goal is for a gig booked through
+m-pishi to feel like it genuinely paid, not like a cut was taken out of it.
+See "Pricing philosophy" below for the reasoning and the open question on
+scaling the fee for bigger jobs.
+
+Extras — fare/transport, picking up ingredients, an overnight stay, a
+bigger job like slaughtering a carcass for a large feast — are priced by
+the chef, not the platform. m-pishi isn't in the business of knowing what
+a live goat costs; the chef confirms the base rate *and* flags any extras
+with their own price at acceptance time, before the customer commits.
 
 **Chef onboarding** is a real vetting process run by your team, not
 self-serve sign-up. Chefs get *notified* of new job availability once
 they're in the pool — the "deployment" language is intentional, this is a
 fleet you're building and standing behind, not an open marketplace where
 anyone can list themselves.
+
+## Where this idea actually came from
+
+A friend who's a chef did a one-off gig for a family member — cooked for
+a day, got paid, that was it. Next time that same household hosted, they
+skipped the middleman entirely and messaged the chef directly. That's not
+a bug to engineer around, it's the expected shape of this business: once
+a household has a trusted chef, they have no reason to re-discover one.
+
+m-pishi isn't selling an ongoing relationship — it's selling **the first
+match**. Every household without a go-to chef yet is a fresh transaction,
+and Nairobi keeps producing those: new households, new one-off events,
+tourists at an Airbnb who don't know anyone, a traveling family who just
+wants dinner sorted. The marketing angle leans directly into this instead
+of fighting it: *"don't text your friends who never know any good chefs —
+text m-pishi."* First-match is the product. Repeat bookings through the
+platform are a bonus worth making easy (a "book them again" shortcut,
+remembered preferences), not something to lock down with terms of
+service — the moment going around the platform is more convenient than
+staying on it, terms of service won't stop anyone anyway.
+
+## Pricing philosophy
+
+The Kenyan casual-booking ceiling, from real numbers: a friend got paid
+around KES 2,000 for what he called "a small gig" (that figure already
+covering his fare and time). Customers hiring off-the-cuff for a casual
+event generally won't want to spend more than ~5,000 and will actively try
+to negotiate below 3,000. Bigger occasions — a wedding, a large birthday —
+blow past that ceiling entirely and are a different pricing conversation.
+
+This means a flat KES 200 platform fee makes sense at the casual end (it's
+proportionate, easy to explain, invisible next to a 2,000-3,000 job) but
+is likely under-charging on the rare large booking where 200 is invisible
+next to 15,000+. **Open question, not yet decided:** stays flat forever,
+or becomes a small percentage above some threshold once there's enough
+real booking data to pick a sane cutoff? Don't guess at the number now —
+Phase 0 in `EXECUTION.md` is partly about finding it for real.
+
+## Build phases
+
+See `EXECUTION.md` for the actual phased build-out plan — short version:
+run bookings by hand first to learn real pricing/timing/radius, then
+automate the customer-facing intake flow, then automate chef dispatch
+once the manual-phase data says the automated version's assumptions
+(timeout windows, radius, how extras get negotiated) are actually right.
 
 ## Why WhatsApp, and why not (yet)
 
