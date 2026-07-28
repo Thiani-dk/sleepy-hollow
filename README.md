@@ -1,33 +1,45 @@
-# Sleepy Hollow
+# nare — how to run (once it's actually implemented)
 
-A workshop repo for headless projects — no app, no UI, just a conversational
-front door (usually WhatsApp) wired into real backend logic. Named after the
-idea that these things run quietly in the background, doing work without a
-face.
+Read `vision.md` first.
 
-## Convention
+## Local dev
 
-Each branch is a self-contained, independently deployable headless project.
-`main` stays empty except for this file — it's not meant to be merged into.
-Think of the branches less like feature work and more like siblings sharing
-a garage.
+```bash
+cp .env.example .env
+docker compose up -d              # postgres+postgis, redis
+pnpm install
+pnpm db:push
+pnpm dev
+```
 
-| Branch   | Project | One-liner |
-|----------|---------|-----------|
-| `m-pishi` | m-pishi  | WhatsApp-native chef-for-hire booking & dispatch |
-| `nare`  | nare   | WhatsApp-native EV/boda-boda charging & swap station finder |
+## Seeding station data
 
-Each branch has its own `vision.md` (the why), `README.md` (the how-to-run),
-and a standalone `package.json` — no shared monorepo tooling, on purpose,
-so each project can live or die on its own.
+Three independent scripts (see `src/ingestion/seed-stations.ts`):
 
-## Shared philosophy across branches
+```bash
+pnpm ingest:manual      # your hand-curated + Arc Ride entries, from
+                         # src/ingestion/data/manual-stations.json
+pnpm ingest:google       # bootstrap from Google Places API — broad but
+                         # unverified, needs GOOGLE_PLACES_API_KEY set
+```
 
-- **Cost-conscious by default.** Free tiers and open-source first (Supabase,
-  Upstash, Baileys) — nothing here should require a credit card to prototype.
-- **Channel-agnostic core.** The conversational engine never talks to
-  WhatsApp/Telegram/etc directly — it talks to a `ChannelAdapter` interface.
-  Swapping or adding a chat platform should never touch business logic.
-- **Headless first.** No dashboards, no apps. If a human needs to see
-  something, it's a WhatsApp message or (later, if ever) a tiny internal
-  admin flow — not a product surface.
+Nothing marked `source: "google_places"` should be treated as trustworthy
+until it's spot-checked — see the "Google Maps labeling" note in
+`vision.md` for why.
+
+## Where things live
+
+- `src/channels/` — chat adapters (Baileys to start, same pattern as m-pishi)
+- `src/conversation/flows/driver-locate.flow.ts` — the one flow that
+  matters at launch: resolve area -> nearest stations. Also handles
+  inline driver-reported stations.
+- `src/domain/services/geo.service.ts` — area resolution + nearest-N query
+- `src/domain/services/enrichment.service.ts` — Google Places bootstrap
+- `src/ingestion/` — offline scripts, not part of the running bot
+
+## Status
+
+Scaffold only. Next real step: get *some* real station data into
+`manual-stations.json` (even 5-10 known Arc Ride points) and implement
+`GeoService` against PostGIS so `driver-locate.flow.ts` has something to
+actually query.
